@@ -65,7 +65,7 @@ Download `theme.css` and `manifest.json` from the [latest release](https://githu
 | ![Sayori, Monika, Natsuki and Yuri standing at the foot of an empty tab](docs/dokis.png) | ![the four girls walking apart, facing different ways, with Sayori in the middle of a hop](docs/dokis-walk.png) |
 | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 
-An optional snippet puts the four girls at the foot of every empty tab, as on the [ddlc-sddm-theme](https://github.com/rokokol/ddlc-sddm-theme) login screen. They walk to and fro, hop now and then, and hop when the cursor touches them
+An optional snippet puts the four girls at the foot of every empty tab, as on the [ddlc-sddm-theme](https://github.com/rokokol/ddlc-sddm-theme) login screen. They walk to and fro, hop now and then, and hop when the cursor touches them. The pictures, the timings and the whole motion come from [ddlc-themes](https://github.com/rokokol/ddlc-themes), whose `ddlc-dokis.css` the snippet carries: the login screen and this tab read one profile, so a change to a hop moves both
 
 To turn it on, download `ddlc-stickers.css` from the same [release](https://github.com/rokokol/ddlc-obsidian-theme/releases/latest) into `.obsidian/snippets/` inside your vault, then enable it under **Settings → Appearance → CSS snippets**. It works with the DDLC theme and with any other
 

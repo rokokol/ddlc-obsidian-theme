@@ -42,3 +42,4 @@ vendor/nerd/DepartureMonoNerdFontMono-Regular.woff2 rokokol/ddlc-themes dist/Dep
 vendor/nerd/DepartureMonoNerdFont-LICENSE.txt rokokol/ddlc-themes dist/DepartureMonoNerdFont-LICENSE.txt 6fa4eb7d576a600b18d4282f9d376bfd06016ba6 de52476183807bbfc04e8ae7bced1dc9cbcbfd2f
 vendor/nerd/DepartureMonoNerdFont-README.md rokokol/ddlc-themes dist/DepartureMonoNerdFont-README.md 6fa4eb7d576a600b18d4282f9d376bfd06016ba6 aa9bbe42aa54a3501bf4f988bbfe705f588ece44
 vendor/lucide/triangle-alert.svg lucide-icons/lucide icons/triangle-exclamation-point.svg 3fef7aca71a50acc54bd2f24f0cc4747c22aa6d2 3232fb062dc26463279016cd7483677de9ef9bbd
+vendor/ddlc-dokis.css rokokol/ddlc-themes dist/ddlc-dokis.css 38b560fb34e61ae07977c008904b38340cdcd1be 9924844e0b3e67eec3bbf15fd046998d4978577a

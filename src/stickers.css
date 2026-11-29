@@ -1,30 +1,26 @@
-/* The club walks along the foot of an empty tab by the rules of the ddlc-sddm-theme login
-   screen, read from its SpriteRow.qml and CharacterSprite.qml. The comments say which rule
-   each part follows.
-   Every frame is a 141x173 canvas with the girl at its bottom, so a girl keeps her height
-   and her feet when she changes pose. The login screen draws the canvas 1:1, and so does
-   this snippet while the tab is wide enough. A narrower tab scales the canvas down to fit
-   the band, because the login screen lets its row run off the screen there */
+/* The club on an empty tab. The kit's sheet above, generated in ddlc-themes, carries the eight
+   frames, the profile and every keyframe; this file puts the girls on Obsidian's own elements and
+   gives each one her band, her frames and her moment in the round. The rules follow the login
+   screen's SpriteRow.qml and CharacterSprite.qml, which read the same profile */
 
-/* SpriteRow keeps the corner buttons clear with a side reserve, and stands the row
-   above the buttons at the bottom. An empty tab has no corner buttons, so the side
-   reserve is zero, and the row stands on the tab's bottom edge. The status bar floats
-   over the rightmost tab in a layer above it, so the girls walk under the bar */
+/* SpriteRow keeps the corner buttons clear with a side reserve, and stands the row above the
+   buttons at the bottom. An empty tab has no corner buttons, so the side reserve is zero, and the
+   row stands on the tab's bottom edge. The status bar floats over the rightmost tab in a layer
+   above it, so the girls walk under the bar */
 .empty-state {
   overflow: hidden;
   container-type: inline-size;
-  --ddlc-side-reserve: 0px;
-  --ddlc-band: calc((100cqw - 2 * var(--ddlc-side-reserve)) / 4);
-  /* SpriteRow makes a band at least as wide as the canvas is tall. Here a narrower band
-     scales the canvas instead */
-  --ddlc-k: calc(min(173px, var(--ddlc-band)) / 173px);
+  --ddlc-band: calc(100cqw / 4);
+  /* the canvas drawn as tall as its band allows: a band narrower than the canvas is tall scales
+     the whole row down, so that the four still fit */
+  --ddlc-sticker-fit: min(var(--ddlc-sticker-canvas-h), var(--ddlc-band));
 }
 
-/* A girl hops when the cursor enters her. A pseudo-element is hovered as part of the
-   element it belongs to, so each girl needs an element of her own that nothing else
-   hovers. The four hosts are the empty state, its container, its button list and its
-   title. Their own boxes let the pointer through, and everything inside them still
-   takes it, so a host is hovered by itself only through its girl */
+/* A girl hops when the cursor enters her. A pseudo-element is hovered as part of the element it
+   belongs to, so each girl needs an element of her own that nothing else hovers. The four hosts
+   are the empty state, its container, its button list and its title. Their own boxes let the
+   pointer through, and everything inside them still takes it, so a host is hovered by itself only
+   through its girl */
 .empty-state * {
   pointer-events: auto;
 }
@@ -36,16 +32,14 @@
   pointer-events: none;
 }
 
-/* The title would otherwise hold its girl, who must stand in the empty state */
+/* The title would otherwise hold her girl, who must stand in the empty state */
 .empty-state-title {
   position: static;
 }
 
-/* The row order is Sayori, Monika, Natsuki, Yuri. Each girl walks from 10px inside her
-   band to 10px short of its end, then back. One leg takes 4.8s plus 1.1s per place in
-   the row. All of them start at the left end, walking right.
-   The box is 42px taller than the canvas, so a hop moves the picture and not the box.
-   A girl then stays under the cursor while she hops for it */
+/* The row order is Sayori, Monika, Natsuki, Yuri. Each girl walks from one inset end of her band
+   to the other and back. The box is the canvas and the hop above it, so a hop moves her picture
+   and not her box, and she stays under the cursor while she hops for it */
 .empty-state::before,
 .empty-state-container::before,
 .empty-state-action-list::before,
@@ -53,30 +47,34 @@
   content: "";
   position: absolute;
   bottom: 0;
-  left: calc(var(--ddlc-side-reserve) + var(--ddlc-i) * var(--ddlc-band) + 10px * var(--ddlc-k));
-  width: calc(141px * var(--ddlc-k));
-  height: calc(215px * var(--ddlc-k));
-  --ddlc-walk: max(10px * var(--ddlc-k), var(--ddlc-band) - 161px * var(--ddlc-k));
-  --ddlc-leg: calc(4.8s + var(--ddlc-i) * 1.1s);
+  left: calc(var(--ddlc-i) * 25cqw + var(--ddlc-sticker-inset-ratio) * var(--ddlc-sticker-fit));
+  width: calc(var(--ddlc-sticker-width-ratio) * var(--ddlc-sticker-fit));
+  height: calc(var(--ddlc-sticker-box-ratio) * var(--ddlc-sticker-fit));
+  --ddlc-walk: max(
+    var(--ddlc-sticker-inset-ratio) * var(--ddlc-sticker-fit),
+    25cqw - var(--ddlc-sticker-span-ratio) * var(--ddlc-sticker-fit)
+  );
+  --ddlc-leg: calc(var(--ddlc-sticker-leg) + var(--ddlc-i) * var(--ddlc-sticker-leg-step));
   --ddlc-frame: var(--ddlc-calm);
   translate: calc(var(--ddlc-p) * var(--ddlc-walk)) 0;
-  /* not seen; it only asks for the layout pass the hover check needs, see below */
+  /* not seen; it only asks for the layout pass the hover check needs, see ddlc-sticker-walk */
   margin-left: calc(var(--ddlc-p) * 0.01px);
   background-image: var(--ddlc-frame);
-  background-size: calc(141px * var(--ddlc-k)) calc(173px * var(--ddlc-k));
+  background-size: calc(var(--ddlc-sticker-width-ratio) * var(--ddlc-sticker-fit))
+    var(--ddlc-sticker-fit);
   background-position: center bottom;
   background-repeat: no-repeat;
   pointer-events: auto;
   animation:
     ddlc-sticker-walk calc(2 * var(--ddlc-leg)) infinite,
     ddlc-sticker-face calc(2 * var(--ddlc-leg)) step-end infinite,
-    ddlc-sticker-hop 42s var(--ddlc-hop-at) infinite,
-    ddlc-sticker-pose 42s step-end var(--ddlc-hop-at) infinite;
+    ddlc-sticker-hop var(--ddlc-sticker-round) var(--ddlc-hop-at) infinite,
+    ddlc-sticker-pose var(--ddlc-sticker-round) step-end var(--ddlc-hop-at) infinite;
 }
 
-/* The login screen also hops a random girl every 6 to 15 seconds. CSS has no random, so
-   each girl hops once in a 42s round, at a fixed moment. The gaps between hops are 11.5s,
-   8s, 7.5s and 15s. They stay in that range, average its 10.5s, and never overlap */
+/* The login screen also hops a random girl every 6 to 15 seconds. CSS has no random, so each girl
+   hops once in the round the profile gives, at a fixed moment. The gaps between the four hops are
+   11.5s, 8s, 7.5s and 15s: they stay in that range, average its 10.5s, and never overlap */
 .empty-state::before {
   --ddlc-i: 0;
   --ddlc-calm: var(--ddlc-sayori-sticker-calm);
@@ -105,11 +103,10 @@
   --ddlc-hop-at: 25.5s;
 }
 
-/* A host hovered with none of its children hovered means its girl is under the cursor.
-   She is excited while the cursor stays. Chromium checks what is under a cursor that
-   stands still only after a layout pass, so the walk also moves her margin by a
-   hundredth of a pixel. That is a layout pass every frame, while the picture moves by
-   translate alone */
+/* A host hovered with none of its children hovered means its girl is under the cursor. She is
+   excited while the cursor stays. Chromium checks what is under a cursor that stands still only
+   after a layout pass, so the walk also moves her margin by a hundredth of a pixel. That is a
+   layout pass every frame, while the picture moves by translate alone */
 .empty-state:hover:not(:has(:hover))::before,
 .empty-state-container:hover:not(:has(:hover))::before,
 .empty-state-action-list:hover:not(:has(:hover))::before,
@@ -117,11 +114,12 @@
   background-image: var(--ddlc-excited);
 }
 
-/* She hops as the cursor enters, and finishes the hop when it leaves early. A hover
-   rule alone would drop the hop the moment the cursor leaves. So the host holds a
-   latch: it sets at once on hover and clears 670ms after the cursor goes, through a
-   delayed transition. The hop runs while the latch is set, and starts only when it
-   sets, so entering again during a hop does not restart it, as on the login screen */
+/* She hops as the cursor enters, and finishes the hop when it leaves early. A hover rule alone
+   would drop the hop the moment the cursor goes. So the host holds a latch: it sets at once on
+   hover and clears one hop later, through a delayed transition. The jump joins her animation list
+   only while the latch is set, so it starts when the latch sets, and entering again during a hop
+   does not restart it, as on the login screen. While she is caught she hops once and nothing else,
+   as in the kit, so a hop of her own cannot land inside this one */
 @property --ddlc-latch {
   syntax: "<number>";
   inherits: false;
@@ -132,7 +130,7 @@
 .empty-state-container,
 .empty-state-action-list,
 .empty-state-title {
-  transition: --ddlc-latch 0s linear 670ms;
+  transition: --ddlc-latch 0s linear var(--ddlc-sticker-hop);
 }
 
 .empty-state:hover:not(:has(:hover)),
@@ -143,94 +141,14 @@
   transition-delay: 0s;
 }
 
-/* A pseudo-element queries the element it belongs to. The other animations keep their
-   places in the list, so they run on undisturbed */
+/* A pseudo-element queries the element it belongs to */
 @container style(--ddlc-latch: 1) {
   .empty-state::before,
   .empty-state-container::before,
   .empty-state-action-list::before,
   .empty-state-title::before {
-    animation:
-      ddlc-sticker-walk calc(2 * var(--ddlc-leg)) infinite,
-      ddlc-sticker-face calc(2 * var(--ddlc-leg)) step-end infinite,
-      ddlc-sticker-hop 42s var(--ddlc-hop-at) infinite,
-      ddlc-sticker-pose 42s step-end var(--ddlc-hop-at) infinite,
-      ddlc-sticker-jump 670ms;
+    animation: ddlc-sticker-jump var(--ddlc-sticker-hop);
   }
-}
-
-/* Each leg eases in and out like a sine. This curve stays within 0.03% of InOutSine.
-   The walk animates a registered number from 0 to 1, and the translate multiplies the
-   path by it. A translate animated directly runs on the compositor, which keeps the
-   lengths it took at the start, so a resized tab left a girl on her old path until
-   something restarted it. A number is animated on the main thread, and the path is
-   resolved in the girl's own style, against the tab as it is now.
-   The translate still moves her by fractions of a pixel. A walk by margin-left moved
-   her box, which is painted on whole pixels, so a slow girl moved in jerks */
-@property --ddlc-p {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@keyframes ddlc-sticker-walk {
-  0% {
-    --ddlc-p: 0;
-    animation-timing-function: cubic-bezier(0.3642, 0, 0.6358, 1);
-  }
-  50% {
-    --ddlc-p: 1;
-    animation-timing-function: cubic-bezier(0.3642, 0, 0.6358, 1);
-  }
-  100% { --ddlc-p: 0; }
-}
-
-/* The stickers face left, so a girl is mirrored exactly while she walks right */
-@keyframes ddlc-sticker-face {
-  0% { scale: -1 1; }
-  50%, 100% { scale: 1 1; }
-}
-
-/* A hop takes 670ms. It rises 42px in 190ms with OutQuad, which this curve draws
-   exactly. It falls back in 480ms with OutBounce, sampled along its arcs. The idle hop
-   lives in a 42s round, so its keyframes sit at 0.4524% and 1.5952% of it */
-@keyframes ddlc-sticker-hop {
-  0% {
-    background-position-y: bottom 0px;
-    animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1);
-  }
-  0.4524% {
-    background-position-y: bottom calc(42px * var(--ddlc-k));
-    animation-timing-function: linear(0, 0.01 3.64%, 0.04 7.27%, 0.09 10.91%, 0.16 14.55%, 0.25 18.18%, 0.36 21.82%, 0.49 25.45%, 0.64 29.09%, 0.81 32.73%, 1 36.36%, 0.8906 40.91%, 0.8125 45.45%, 0.7656 50%, 0.75 54.55%, 0.7656 59.09%, 0.8125 63.64%, 0.8906 68.18%, 1 72.73%, 0.9531 77.27%, 0.9375 81.82%, 0.9531 86.36%, 1 90.91%, 0.9844 95.45%, 1);
-  }
-  1.5952%, 100% { background-position-y: bottom 0px; }
-}
-
-/* The same hop on hover, as a whole animation of its own: the rise ends at 190/670.
-   It keeps her excited to the end of a hop the cursor left early */
-@keyframes ddlc-sticker-jump {
-  0% {
-    --ddlc-frame: var(--ddlc-excited);
-    background-position-y: bottom 0px;
-    animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1);
-  }
-  28.3582% {
-    background-position-y: bottom calc(42px * var(--ddlc-k));
-    animation-timing-function: linear(0, 0.01 3.64%, 0.04 7.27%, 0.09 10.91%, 0.16 14.55%, 0.25 18.18%, 0.36 21.82%, 0.49 25.45%, 0.64 29.09%, 0.81 32.73%, 1 36.36%, 0.8906 40.91%, 0.8125 45.45%, 0.7656 50%, 0.75 54.55%, 0.7656 59.09%, 0.8125 63.64%, 0.8906 68.18%, 1 72.73%, 0.9531 77.27%, 0.9375 81.82%, 0.9531 86.36%, 1 90.91%, 0.9844 95.45%, 1);
-  }
-  100% {
-    --ddlc-frame: var(--ddlc-excited);
-    background-position-y: bottom 0px;
-  }
-}
-
-/* A girl wears her excited pose exactly while she hops by herself. The pose goes
-   through a variable, because Chromium blends two background images while it animates
-   between them, and a variable flips at once. Hovering sets the picture itself, so the
-   animated variable does not override it, and ddlc-sticker-jump, later in the list, does */
-@keyframes ddlc-sticker-pose {
-  0% { --ddlc-frame: var(--ddlc-excited); }
-  1.5952%, 100% { --ddlc-frame: var(--ddlc-calm); }
 }
 
 @media (prefers-reduced-motion: reduce) {

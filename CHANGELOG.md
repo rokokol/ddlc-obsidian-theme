@@ -4,6 +4,10 @@ All notable changes to this theme are documented in this file. The format follow
 
 ## [Unreleased]
 
+### Changed
+
+- the stickers snippet is built from `vendor/ddlc-dokis.css`, the club's sheet from ddlc-themes, instead of from a copy of the pictures in this repository: the frames, the profile and every keyframe now come from there, and the 42-second round, the 42px hop and the walk are the login screen's own. `assets/` leaves the repository, and `cover.sh` reads the calm frame of Monika out of the vendored sheet
+
 ## [1.0.5] - 2026-11-14
 
 ### Fixed

@@ -117,7 +117,7 @@ check_cover() {
 copy_repo() { # copy_repo NAME -> prints the copy's path
   local dest="$WORK/$1"
   mkdir -p "$dest"
-  cp -R generate.sh src vendor assets "$dest/"
+  cp -R generate.sh src vendor "$dest/"
   printf '%s\n' "$dest"
 }
 
@@ -175,7 +175,8 @@ check_behaviour() {
   grep -q 'build-stamp\|#[0-9A-Fa-f]\{6\}' src/ddlc.css && fail "src/ddlc.css holds a literal colour or a stamp"
 
   echo "== the snippet carries every sticker frame, and the theme carries none"
-  stickers=$(find assets -name '*-sticker-*.png' | wc -l | tr -d ' ')
+  stickers=$(grep -c -- '--ddlc-[a-z]*-sticker-[a-z]*: url("data:image/png;base64,' vendor/ddlc-dokis.css)
+  ((stickers == 8)) || fail "the vendored kit carries $stickers sticker frames, not 8"
   (($(grep -c -- '--ddlc-[a-z]*-sticker-[a-z]*: url("data:image/png;base64,' "$snippet") == stickers)) ||
     fail "the snippet lost a sticker frame"
   grep -q 'data:image/png' "$built" && fail "theme.css carries a sticker, which belongs to the snippet alone"
@@ -254,13 +255,14 @@ check_behaviour() {
   rm -f "$repo/src/ddlc.css"
   expect_fail "a missing template" 1 "missing" "$BASH" "$repo/generate.sh" build
 
-  repo=$(copy_repo short-calm)
-  rm -f "$repo/assets/yuri-sticker-calm.png"
-  expect_fail "a calm frame short" 1 "expected 8 sticker frames" "$BASH" "$repo/generate.sh" build
+  repo=$(copy_repo no-sticker-kit)
+  rm -f "$repo/vendor/ddlc-dokis.css"
+  expect_fail "a missing sticker kit" 1 "missing" "$BASH" "$repo/generate.sh" build
 
-  repo=$(copy_repo short-excited)
-  rm -f "$repo/assets/natsuki-sticker-excited.png"
-  expect_fail "an excited frame short" 1 "expected 8 sticker frames" "$BASH" "$repo/generate.sh" build
+  repo=$(copy_repo short-sticker-kit)
+  grep -v -- '--ddlc-yuri-sticker-excited:' "$repo/vendor/ddlc-dokis.css" >"$repo/vendor/kit.tmp"
+  mv "$repo/vendor/kit.tmp" "$repo/vendor/ddlc-dokis.css"
+  expect_fail "a calm frame short" 1 "expected 8 sticker frames" "$BASH" "$repo/generate.sh" build
 
   repo=$(copy_repo no-sticker-template)
   rm -f "$repo/src/stickers.css"

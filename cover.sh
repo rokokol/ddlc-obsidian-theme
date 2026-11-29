@@ -2,7 +2,8 @@
 # Needs bash 3.2, POSIX tools and ImageMagick 7, which the flake's dev shell carries.
 # The cover keeps the layout the readme has always shown: the light shot above the
 # diagonal from the top left corner to the bottom right one, the dark shot below it, and
-# the calm Monika sticker from assets/ in the dark corner. The catalog shot is the cover
+# the calm Monika frame, read out of the vendored kit, in the dark corner. The catalog shot is
+# the cover
 # at the size the Obsidian theme directory asks for
 set -euo pipefail
 
@@ -36,7 +37,7 @@ die() { # the request itself is wrong
 HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 
 cmd_build() {
-  local cover="$HERE/docs/cover.png" shot="$HERE/screenshot.png" light dark
+  local cover="$HERE/docs/cover.png" shot="$HERE/screenshot.png" light dark frame
   while (($#)); do
     case "$1" in
       -c)
@@ -59,6 +60,14 @@ cmd_build() {
   [[ -f "$light" ]] || fail "no such shot: $light"
   [[ -f "$dark" ]] || fail "no such shot: $dark"
 
+  # The kit carries the frame as a data URI, and it is the only copy of it in this repository
+  frame=$(mktemp "${TMPDIR:-/tmp}/ddlc-cover.XXXXXX")
+  # the shell runs the trap after cmd_build has returned, so its local is gone by then
+  trap 'rm -f "${frame:-}"' EXIT
+  sed -n 's/.*--ddlc-monika-sticker-calm: url("data:image\/png;base64,\([^"]*\)");/\1/p' \
+    "$HERE/vendor/ddlc-dokis.css" | base64 -d >"$frame" || fail "the vendored kit holds no Monika frame"
+  [[ -s "$frame" ]] || fail "the vendored kit holds no Monika frame"
+
   # The light shot keeps the triangle above the diagonal through a mask of the same size
   magick \
     \( "$dark" -resize '1280x720^' -gravity center -extent 1280x720 \) \
@@ -66,7 +75,7 @@ cmd_build() {
     \( -size 1280x720 xc:black -fill white -draw 'polygon 0,0 1280,0 1280,720' \) \
     -alpha off -compose copy-opacity -composite \) \
     -compose over -composite \
-    \( "$HERE/assets/monika-sticker-calm.png" -resize x260 \) \
+    \( "$frame" -resize x260 \) \
     -gravity southwest -geometry +28+28 -composite \
     "$cover" || fail "ImageMagick could not compose the cover"
   magick "$cover" -resize 512x288 "$shot" || fail "ImageMagick could not scale the catalog shot"

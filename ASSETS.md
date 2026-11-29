@@ -17,8 +17,8 @@ The following official artwork is bundled:
 
 | Path | What |
 | --- | --- |
-| `assets/*-sticker-calm.png`, `assets/*-sticker-excited.png` | the four chibi stickers in their calm and excited poses, copied unchanged from `theme/assets/` in [ddlc-sddm-theme](https://github.com/rokokol/ddlc-sddm-theme), which documents where they come from. `generate.sh` embeds them in `ddlc-stickers.css`, the optional snippet a release carries; `theme.css` carries none of them |
-| `docs/cover.png`, `screenshot.png` | the chibi Monika in the corner is `assets/monika-sticker-calm.png`, scaled up by `cover.sh`. The rest of the image is screenshots of this theme |
+| `vendor/ddlc-dokis.css` | the four chibi stickers in their calm and excited poses, embedded as data URIs, and the motion they play: the sheet is generated in [ddlc-themes](https://github.com/rokokol/ddlc-themes) out of the game's own sprites, which that repository's `ASSETS.md` documents. `generate.sh` builds `ddlc-stickers.css`, the optional snippet a release carries, from this copy and the theme's own selectors; `theme.css` carries none of the pictures |
+| `docs/cover.png`, `screenshot.png` | the chibi Monika in the corner is the calm frame of Monika out of `vendor/ddlc-dokis.css`, scaled up by `cover.sh`. The rest of the image is screenshots of this theme |
 
 The other images in `docs/` are screenshots of this theme in my own Obsidian, most of them of the notes in `docs/sample-vault/`, which are mine
 
