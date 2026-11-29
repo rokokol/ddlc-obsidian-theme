@@ -141,13 +141,21 @@
   transition-delay: 0s;
 }
 
-/* A pseudo-element queries the element it belongs to */
+/* A pseudo-element queries the element it belongs to. The walk and the mirror stay in the list:
+   they animate --ddlc-p and the scale of this same pseudo-element, so dropping them would send a
+   girl back to the start of her band in the middle of a hop. The jump goes last, so while it runs
+   it owns the picture, and the pose before it keeps her excited to its end */
 @container style(--ddlc-latch: 1) {
   .empty-state::before,
   .empty-state-container::before,
   .empty-state-action-list::before,
   .empty-state-title::before {
-    animation: ddlc-sticker-jump var(--ddlc-sticker-hop);
+    animation:
+      ddlc-sticker-walk calc(2 * var(--ddlc-leg)) infinite,
+      ddlc-sticker-face calc(2 * var(--ddlc-leg)) step-end infinite,
+      ddlc-sticker-hop var(--ddlc-sticker-round) var(--ddlc-hop-at) infinite,
+      ddlc-sticker-pose var(--ddlc-sticker-round) step-end var(--ddlc-hop-at) infinite,
+      ddlc-sticker-jump var(--ddlc-sticker-hop);
   }
 }
 
