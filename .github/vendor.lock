@@ -28,7 +28,7 @@ check-pins.sh rokokol/ci-skill templates/check-pins.sh 3c695514d0a0723fde9f49ec3
 check-sh.sh rokokol/bash-best-practices-skill check-sh.sh a4f5f26191417564d0ebe122bf652dd7e3f74b50 37cb4b54dc245288c711b9665c9b4aedc496b1ce
 .github/workflows/vendor-sync.yml rokokol/ci-skill templates/github/workflows/vendor-sync.yml 3c695514d0a0723fde9f49ec3d857da9c803c0ad a5bde77f98d55a43b2c993f4c96a952e0b68010d manual
 .github/workflows/macos.yml rokokol/bash-best-practices-skill templates/github/workflows/macos.yml a4f5f26191417564d0ebe122bf652dd7e3f74b50 aa7a3b768209f56c3afa78a4fb9d0ed560d4c678 manual
-check-nix.sh rokokol/nix-best-practices-skill check-nix.sh b630f92842b103c6b5f6c2fc1f7ed1ab69f1d088 3e6e3ff44550daaebf1600072ef2d0ea680e7a3a
+check-nix.sh rokokol/nix-best-practices-skill check-nix.sh 4d128426e6ba8830ded38f6b55f0dec634310e9c 0be07bb299b3c44d8bc482970af662d01daeaa38
 check-changelog.sh rokokol/versioning-skill check-changelog.sh b13ab46e2fb6dc6800b799b720849e02143ff345 103e3395a394fe6d39b8d7e0989107d9aa01c2e8
 vendor/lucide/LICENSE lucide-icons/lucide LICENSE b56741cf30c08fc7248bf41ddd3a261367aa9579 718bb3f0e44153809972abed31839375804bf652
 check-prose.sh rokokol/create-readme-skill check-prose.sh c912b7aa9584a16d57eb1d58d698d7fb1121669c 0438eca6ca155baf2b5fbbd8157747ec3619b579
@@ -42,4 +42,4 @@ vendor/nerd/DepartureMonoNerdFontMono-Regular.woff2 rokokol/ddlc-themes dist/Dep
 vendor/nerd/DepartureMonoNerdFont-LICENSE.txt rokokol/ddlc-themes dist/DepartureMonoNerdFont-LICENSE.txt 6fa4eb7d576a600b18d4282f9d376bfd06016ba6 de52476183807bbfc04e8ae7bced1dc9cbcbfd2f
 vendor/nerd/DepartureMonoNerdFont-README.md rokokol/ddlc-themes dist/DepartureMonoNerdFont-README.md 6fa4eb7d576a600b18d4282f9d376bfd06016ba6 aa9bbe42aa54a3501bf4f988bbfe705f588ece44
 vendor/lucide/triangle-alert.svg lucide-icons/lucide icons/triangle-exclamation-point.svg 3fef7aca71a50acc54bd2f24f0cc4747c22aa6d2 3232fb062dc26463279016cd7483677de9ef9bbd
-vendor/ddlc-dokis.css rokokol/ddlc-themes dist/ddlc-dokis.css 38b560fb34e61ae07977c008904b38340cdcd1be 9924844e0b3e67eec3bbf15fd046998d4978577a
+vendor/ddlc-dokis.css rokokol/ddlc-themes dist/ddlc-dokis.css d23c9a747b2fd379bf1e06b0792d281c1413059e 48524ead6e329fcb647ebf67e3cf589ce853550e
