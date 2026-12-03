@@ -25,6 +25,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       # The whole gate, lint and behaviour, with every tool from flake.lock
       - run: nix develop -c ./check.sh
