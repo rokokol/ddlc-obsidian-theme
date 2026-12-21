@@ -25,7 +25,7 @@ vendor/lucide/trending-down.svg lucide-icons/lucide icons/trending-down.svg b567
 vendor/lucide/copy.svg lucide-icons/lucide icons/copy.svg b56741cf30c08fc7248bf41ddd3a261367aa9579 f62ce99c1f34989a5f70cd15192f8adf9140f4ed
 vendor/lucide/circle-question-mark.svg lucide-icons/lucide icons/circle-question-mark.svg 48ed051b12ba9a8932ef3eb17a6f2af746875f3b eeb07ef84d122f97a1a2a1023685b93be6c52db2
 check-pins.sh rokokol/ci-skill templates/check-pins.sh 3c695514d0a0723fde9f49ec3d857da9c803c0ad c86f8288606d532f7982206eea8e8a310315d7f6
-check-sh.sh rokokol/bash-best-practices-skill check-sh.sh a4f5f26191417564d0ebe122bf652dd7e3f74b50 37cb4b54dc245288c711b9665c9b4aedc496b1ce
+check-sh.sh rokokol/bash-best-practices-skill check-sh.sh 119c1be4b933701aba15726a4ccd98441869778b 494e0aa48e7ab07ea7f510784b20300951ea0394
 .github/workflows/vendor-sync.yml rokokol/ci-skill templates/github/workflows/vendor-sync.yml 3c695514d0a0723fde9f49ec3d857da9c803c0ad a5bde77f98d55a43b2c993f4c96a952e0b68010d manual
 .github/workflows/macos.yml rokokol/bash-best-practices-skill templates/github/workflows/macos.yml a4f5f26191417564d0ebe122bf652dd7e3f74b50 aa7a3b768209f56c3afa78a4fb9d0ed560d4c678 manual
 check-nix.sh rokokol/nix-best-practices-skill check-nix.sh 4d128426e6ba8830ded38f6b55f0dec634310e9c 0be07bb299b3c44d8bc482970af662d01daeaa38
